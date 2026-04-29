@@ -1,0 +1,273 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 2
+    bytecblock "status" "" "bounty" "requester" "provider" "question" "answer"
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/ai_oracle/contract.py:6
+    // self.requester = GlobalState(Account(), description="Address of the user asking the question")
+    bytec_3 // "requester"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:7
+    // self.provider = GlobalState(Account(), description="Address of the AI agent providing the answer")
+    bytec 4 // "provider"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:8
+    // self.question = GlobalState(String(), description="The data being requested")
+    bytec 5 // "question"
+    bytec_1 // ""
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:9
+    // self.answer = GlobalState(String(), description="The data provided by the AI")
+    bytec 6 // "answer"
+    bytec_1 // ""
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:10
+    // self.bounty = GlobalState(UInt64(0), description="The amount of ALGO locked in escrow")
+    bytec_2 // "bounty"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:11
+    // self.status = GlobalState(UInt64(0), description="0: Idle, 1: Requested, 2: Answered")
+    bytec_0 // "status"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/ai_oracle/contract.py:4
+    // class AIOracle(ARC4Contract):
+    txn NumAppArgs
+    bz main___algopy_default_create@12
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0xa420fd78 0xb54b5ffb 0xd95e6e65 // method "request_data(string,pay)void", method "submit_answer(string)void", method "approve_and_pay()void"
+    txna ApplicationArgs 0
+    match request_data submit_answer approve_and_pay
+    err
+
+main___algopy_default_create@12:
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// smart_contracts.ai_oracle.contract.AIOracle.request_data[routing]() -> void:
+request_data:
+    // smart_contracts/ai_oracle/contract.py:13
+    // @arc4.abimethod()
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    // smart_contracts/ai_oracle/contract.py:18-19
+    // # 1. Security Check: Contract must be Idle
+    // assert self.status.value == UInt64(0), "Contract is not Idle"
+    intc_0 // 0
+    bytec_0 // "status"
+    app_global_get_ex
+    assert // check self.status exists
+    !
+    assert // Contract is not Idle
+    // smart_contracts/ai_oracle/contract.py:21-22
+    // # 2. Verify Payment: Payment must be sent to the contract address
+    // assert payment.receiver == Global.current_application_address, "Payment must be sent to contract"
+    dup
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    assert // Payment must be sent to contract
+    // smart_contracts/ai_oracle/contract.py:23
+    // assert payment.amount > UInt64(0), "Bounty must be greater than 0"
+    dup
+    gtxns Amount
+    dup
+    assert // Bounty must be greater than 0
+    // smart_contracts/ai_oracle/contract.py:25-26
+    // # 3. Store Request
+    // self.requester.value = payment.sender
+    swap
+    gtxns Sender
+    bytec_3 // "requester"
+    swap
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:27
+    // self.question.value = question
+    bytec 5 // "question"
+    uncover 2
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:28
+    // self.bounty.value = payment.amount
+    bytec_2 // "bounty"
+    swap
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:29
+    // self.status.value = UInt64(1)
+    bytec_0 // "status"
+    intc_1 // 1
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:13
+    // @arc4.abimethod()
+    intc_1 // 1
+    return
+
+
+// smart_contracts.ai_oracle.contract.AIOracle.submit_answer[routing]() -> void:
+submit_answer:
+    // smart_contracts/ai_oracle/contract.py:31
+    // @arc4.abimethod()
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/ai_oracle/contract.py:36-37
+    // # 1. Security Check: Contract must be in Requested state
+    // assert self.status.value == UInt64(1), "Contract is not in Requested state"
+    intc_0 // 0
+    bytec_0 // "status"
+    app_global_get_ex
+    assert // check self.status exists
+    intc_1 // 1
+    ==
+    assert // Contract is not in Requested state
+    // smart_contracts/ai_oracle/contract.py:39-40
+    // # 2. Store Answer
+    // self.provider.value = Txn.sender
+    bytec 4 // "provider"
+    txn Sender
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:41
+    // self.answer.value = answer
+    bytec 6 // "answer"
+    swap
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:42
+    // self.status.value = UInt64(2)
+    bytec_0 // "status"
+    intc_2 // 2
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:31
+    // @arc4.abimethod()
+    intc_1 // 1
+    return
+
+
+// smart_contracts.ai_oracle.contract.AIOracle.approve_and_pay[routing]() -> void:
+approve_and_pay:
+    // smart_contracts/ai_oracle/contract.py:49-50
+    // # 1. Security Check: Contract must be in Answered state
+    // assert self.status.value == UInt64(2), "Contract is not in Answered state"
+    intc_0 // 0
+    bytec_0 // "status"
+    app_global_get_ex
+    assert // check self.status exists
+    intc_2 // 2
+    ==
+    assert // Contract is not in Answered state
+    // smart_contracts/ai_oracle/contract.py:52-53
+    // # 2. Security Check: Only the requester can approve
+    // assert Txn.sender == self.requester.value, "Only the requester can approve"
+    txn Sender
+    intc_0 // 0
+    bytec_3 // "requester"
+    app_global_get_ex
+    assert // check self.requester exists
+    ==
+    assert // Only the requester can approve
+    // smart_contracts/ai_oracle/contract.py:55-60
+    // # 3. Perform Payout via Inner Transaction
+    // itxn.Payment(
+    //     receiver=self.provider.value,
+    //     amount=self.bounty.value,
+    //     fee=0,
+    // ).submit()
+    itxn_begin
+    // smart_contracts/ai_oracle/contract.py:57
+    // receiver=self.provider.value,
+    intc_0 // 0
+    bytec 4 // "provider"
+    app_global_get_ex
+    assert // check self.provider exists
+    // smart_contracts/ai_oracle/contract.py:58
+    // amount=self.bounty.value,
+    intc_0 // 0
+    bytec_2 // "bounty"
+    app_global_get_ex
+    assert // check self.bounty exists
+    itxn_field Amount
+    itxn_field Receiver
+    // smart_contracts/ai_oracle/contract.py:55-56
+    // # 3. Perform Payout via Inner Transaction
+    // itxn.Payment(
+    intc_1 // pay
+    itxn_field TypeEnum
+    // smart_contracts/ai_oracle/contract.py:59
+    // fee=0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/ai_oracle/contract.py:55-60
+    // # 3. Perform Payout via Inner Transaction
+    // itxn.Payment(
+    //     receiver=self.provider.value,
+    //     amount=self.bounty.value,
+    //     fee=0,
+    // ).submit()
+    itxn_submit
+    // smart_contracts/ai_oracle/contract.py:62-63
+    // # 4. Reset State
+    // self.status.value = UInt64(0)
+    bytec_0 // "status"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:64-65
+    // # Optional: Clear other fields to save space/gas or just leave them as they'll be overwritten
+    // self.question.value = String("")
+    bytec 5 // "question"
+    bytec_1 // ""
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:66
+    // self.answer.value = String("")
+    bytec 6 // "answer"
+    bytec_1 // ""
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:67
+    // self.bounty.value = UInt64(0)
+    bytec_2 // "bounty"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/ai_oracle/contract.py:44
+    // @arc4.abimethod()
+    intc_1 // 1
+    return
