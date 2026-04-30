@@ -1,0 +1,124 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 1
+    // smart_contracts/tip_jar/contract.py:4
+    // class TipJar(ARC4Contract):
+    txn NumAppArgs
+    bz main___algopy_default_create@9
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0x120831f0 0xb7355fd1 // method "tip(pay)void", method "withdraw()void"
+    txna ApplicationArgs 0
+    match tip withdraw
+    err
+
+main___algopy_default_create@9:
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// smart_contracts.tip_jar.contract.TipJar.tip[routing]() -> void:
+tip:
+    // smart_contracts/tip_jar/contract.py:5
+    // @arc4.abimethod()
+    txn GroupIndex
+    intc_0 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_0 // pay
+    ==
+    assert // transaction type is pay
+    // smart_contracts/tip_jar/contract.py:11-12
+    // # Verify the payment is sent to the contract
+    // assert payment.receiver == Global.current_application_address
+    dup
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    assert
+    // smart_contracts/tip_jar/contract.py:13-14
+    // # Verify the amount is greater than 0
+    // assert payment.amount > 0
+    gtxns Amount
+    assert
+    // smart_contracts/tip_jar/contract.py:5
+    // @arc4.abimethod()
+    intc_0 // 1
+    return
+
+
+// smart_contracts.tip_jar.contract.TipJar.withdraw[routing]() -> void:
+withdraw:
+    // smart_contracts/tip_jar/contract.py:22-23
+    // # 1. Security Check: Only the creator can withdraw
+    // assert Txn.sender == Global.creator_address
+    txn Sender
+    global CreatorAddress
+    ==
+    assert
+    // smart_contracts/tip_jar/contract.py:25-27
+    // # 2. Calculate the withdrawable amount
+    // # We leave the Minimum Balance Requirement (MBR) in the contract
+    // contract_balance = Global.current_application_address.balance
+    global CurrentApplicationAddress
+    acct_params_get AcctBalance
+    assert // account funded
+    // smart_contracts/tip_jar/contract.py:28
+    // min_balance = Global.current_application_address.min_balance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/tip_jar/contract.py:30-31
+    // # Ensure there are funds to withdraw above the MBR
+    // assert contract_balance > min_balance
+    dup2
+    >
+    assert
+    // smart_contracts/tip_jar/contract.py:32
+    // withdraw_amount = contract_balance - min_balance
+    -
+    // smart_contracts/tip_jar/contract.py:34-39
+    // # 3. Perform the withdrawal via an Inner Transaction
+    // itxn.Payment(
+    //     receiver=Global.creator_address,
+    //     amount=withdraw_amount,
+    //     fee=0,
+    // ).submit()
+    itxn_begin
+    // smart_contracts/tip_jar/contract.py:36
+    // receiver=Global.creator_address,
+    global CreatorAddress
+    itxn_field Receiver
+    itxn_field Amount
+    // smart_contracts/tip_jar/contract.py:34-35
+    // # 3. Perform the withdrawal via an Inner Transaction
+    // itxn.Payment(
+    intc_0 // pay
+    itxn_field TypeEnum
+    // smart_contracts/tip_jar/contract.py:38
+    // fee=0,
+    pushint 0
+    itxn_field Fee
+    // smart_contracts/tip_jar/contract.py:34-39
+    // # 3. Perform the withdrawal via an Inner Transaction
+    // itxn.Payment(
+    //     receiver=Global.creator_address,
+    //     amount=withdraw_amount,
+    //     fee=0,
+    // ).submit()
+    itxn_submit
+    // smart_contracts/tip_jar/contract.py:16
+    // @arc4.abimethod()
+    intc_0 // 1
+    return

@@ -1,0 +1,512 @@
+{
+  "version": 3,
+  "sources": [
+    "../../tip_jar/contract.py"
+  ],
+  "mappings": ";;;;AAGA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;AAAA;;;AAAA;;;;;;AAAA;;;;;;;;;AACK;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAOU;AAAA;;AAAoB;;AAApB;AAAP;AAEO;;AAAP;AATH;AAAA;AAkBU;;AAAc;;AAAd;AAAP;AAImB;;AAAA;;AAAA;AACL;;AAAA;;AAAA;AAGP;AAAA;AAAP;AACkB;AAGlB;AACa;;;;;;AADb;;;AAGQ;;;;AAHR;AAnBH;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1"
+    },
+    "4": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "6": {
+      "op": "bz main___algopy_default_create@9",
+      "stack_out": []
+    },
+    "9": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "11": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "12": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "13": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "15": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "16": {
+      "op": "pushbytess 0x120831f0 0xb7355fd1 // method \"tip(pay)void\", method \"withdraw()void\"",
+      "defined_out": [
+        "Method(tip(pay)void)",
+        "Method(withdraw()void)"
+      ],
+      "stack_out": [
+        "Method(tip(pay)void)",
+        "Method(withdraw()void)"
+      ]
+    },
+    "28": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(tip(pay)void)",
+        "Method(withdraw()void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(tip(pay)void)",
+        "Method(withdraw()void)",
+        "tmp%6#0"
+      ]
+    },
+    "31": {
+      "op": "match tip withdraw",
+      "stack_out": []
+    },
+    "37": {
+      "op": "err"
+    },
+    "38": {
+      "block": "main___algopy_default_create@9",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "40": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "41": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ]
+    },
+    "43": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%10#0"
+      ]
+    },
+    "44": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "45": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "46": {
+      "subroutine": "smart_contracts.tip_jar.contract.TipJar.tip[routing]",
+      "params": {},
+      "block": "tip",
+      "stack_in": [],
+      "op": "txn GroupIndex",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "48": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "49": {
+      "op": "-",
+      "defined_out": [
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0"
+      ]
+    },
+    "50": {
+      "op": "dup",
+      "defined_out": [
+        "payment#0",
+        "payment#0 (copy)"
+      ],
+      "stack_out": [
+        "payment#0",
+        "payment#0 (copy)"
+      ]
+    },
+    "51": {
+      "op": "gtxns TypeEnum",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type%0#0"
+      ]
+    },
+    "53": {
+      "op": "intc_0 // pay",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "pay",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type%0#0",
+        "pay"
+      ]
+    },
+    "54": {
+      "op": "==",
+      "defined_out": [
+        "gtxn_type_matches%0#0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type_matches%0#0"
+      ]
+    },
+    "55": {
+      "error": "transaction type is pay",
+      "op": "assert // transaction type is pay",
+      "stack_out": [
+        "payment#0"
+      ]
+    },
+    "56": {
+      "op": "dup",
+      "stack_out": [
+        "payment#0",
+        "payment#0 (copy)"
+      ]
+    },
+    "57": {
+      "op": "gtxns Receiver",
+      "defined_out": [
+        "payment#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "payment#0",
+        "tmp%0#1"
+      ]
+    },
+    "59": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "payment#0",
+        "tmp%0#1",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "tmp%0#1",
+        "tmp%1#0"
+      ]
+    },
+    "61": {
+      "op": "==",
+      "defined_out": [
+        "payment#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "tmp%2#0"
+      ]
+    },
+    "62": {
+      "op": "assert",
+      "stack_out": [
+        "payment#0"
+      ]
+    },
+    "63": {
+      "op": "gtxns Amount",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "65": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "66": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "67": {
+      "op": "return",
+      "stack_out": []
+    },
+    "68": {
+      "subroutine": "smart_contracts.tip_jar.contract.TipJar.withdraw[routing]",
+      "params": {},
+      "block": "withdraw",
+      "stack_in": [],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "70": {
+      "op": "global CreatorAddress",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "72": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "73": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "74": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "76": {
+      "op": "acct_params_get AcctBalance",
+      "defined_out": [
+        "check%0#0",
+        "contract_balance#0"
+      ],
+      "stack_out": [
+        "contract_balance#0",
+        "check%0#0"
+      ]
+    },
+    "78": {
+      "error": "account funded",
+      "op": "assert // account funded",
+      "stack_out": [
+        "contract_balance#0"
+      ]
+    },
+    "79": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "contract_balance#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "contract_balance#0",
+        "tmp%4#0"
+      ]
+    },
+    "81": {
+      "op": "acct_params_get AcctMinBalance",
+      "defined_out": [
+        "check%1#0",
+        "contract_balance#0",
+        "min_balance#0"
+      ],
+      "stack_out": [
+        "contract_balance#0",
+        "min_balance#0",
+        "check%1#0"
+      ]
+    },
+    "83": {
+      "error": "account funded",
+      "op": "assert // account funded",
+      "stack_out": [
+        "contract_balance#0",
+        "min_balance#0"
+      ]
+    },
+    "84": {
+      "op": "dup2",
+      "defined_out": [
+        "contract_balance#0",
+        "contract_balance#0 (copy)",
+        "min_balance#0",
+        "min_balance#0 (copy)"
+      ],
+      "stack_out": [
+        "contract_balance#0",
+        "min_balance#0",
+        "contract_balance#0 (copy)",
+        "min_balance#0 (copy)"
+      ]
+    },
+    "85": {
+      "op": ">",
+      "defined_out": [
+        "contract_balance#0",
+        "min_balance#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "contract_balance#0",
+        "min_balance#0",
+        "tmp%5#0"
+      ]
+    },
+    "86": {
+      "op": "assert",
+      "stack_out": [
+        "contract_balance#0",
+        "min_balance#0"
+      ]
+    },
+    "87": {
+      "op": "-",
+      "defined_out": [
+        "withdraw_amount#0"
+      ],
+      "stack_out": [
+        "withdraw_amount#0"
+      ]
+    },
+    "88": {
+      "op": "itxn_begin"
+    },
+    "89": {
+      "op": "global CreatorAddress",
+      "defined_out": [
+        "inner_txn_params%0%%param_Receiver_idx_0#0",
+        "withdraw_amount#0"
+      ],
+      "stack_out": [
+        "withdraw_amount#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0"
+      ]
+    },
+    "91": {
+      "op": "itxn_field Receiver"
+    },
+    "93": {
+      "op": "itxn_field Amount",
+      "stack_out": []
+    },
+    "95": {
+      "op": "intc_0 // pay",
+      "defined_out": [
+        "pay"
+      ],
+      "stack_out": [
+        "pay"
+      ]
+    },
+    "96": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "98": {
+      "op": "pushint 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "100": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "102": {
+      "op": "itxn_submit"
+    },
+    "103": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "104": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}
